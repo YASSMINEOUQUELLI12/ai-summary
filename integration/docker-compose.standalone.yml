@@ -1,0 +1,22 @@
+services:
+  ai-summary-service:
+    build:
+      context: ..
+      dockerfile: ai-summary-service/Dockerfile
+    ports:
+      - "8089:8089"
+    environment:
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: llama3.2:1b
+      AI_SUMMARY_MAX_PDF_PAGES: "12"
+      AI_SUMMARY_MAX_CHARS: "10000"
+      AI_SUMMARY_READ_TIMEOUT: "180"
+      AI_SUMMARY_PING_TIMEOUT: "20"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/8089'"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 120s

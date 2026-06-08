@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: ai-summary-service
+  threads:
+    virtual:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 30MB
+  mvc:
+    async:
+      request-timeout: 270000
+
+server:
+  port: 8089
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.qualiged.aisummary: INFO
+    org.springframework.web.reactive.function.client: WARN
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+ai-summary:
+  ollama-base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+  model: ${OLLAMA_MODEL:llama3.2:1b}
+  max-pdf-pages: ${AI_SUMMARY_MAX_PDF_PAGES:12}
+  max-headings: ${AI_SUMMARY_MAX_HEADINGS:60}
+  max-heading-line-chars: ${AI_SUMMARY_MAX_HEADING_LINE_CHARS:160}
+  max-headings-outline-chars: ${AI_SUMMARY_MAX_HEADINGS_CHARS:4000}
+  num-predict: ${AI_SUMMARY_NUM_PREDICT:320}
+  num-ctx: ${AI_SUMMARY_NUM_CTX:4096}
+  temperature: ${AI_SUMMARY_TEMPERATURE:0.3}
+  connect-timeout-seconds: ${AI_SUMMARY_CONNECT_TIMEOUT:10}
+  read-timeout-seconds: ${AI_SUMMARY_READ_TIMEOUT:180}
+  ollama-ping-timeout-seconds: ${AI_SUMMARY_PING_TIMEOUT:8}
